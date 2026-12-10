@@ -484,48 +484,63 @@
         display: flex;
       }
 
-      /* Title Screen Overlay: asymmetric left anchor over live canvas with negative space */
+      /* Title Screen Overlay: perfectly centered horizontally and vertically */
       #title-overlay {
-        justify-content: flex-start;
+        flex-direction: column;
         align-items: center;
-        padding: 40px clamp(24px, 7vw, 108px);
-        background: linear-gradient(
-          95deg,
-          rgba(5, 9, 18, 0.92) 0%,
-          rgba(5, 9, 18, 0.72) 44%,
-          rgba(5, 9, 18, 0.18) 76%,
+        justify-content: center;
+        text-align: center;
+        min-height: 100vh;
+        margin: 0 auto;
+        padding: 32px 24px 64px;
+        background: radial-gradient(
+          circle at 50% 50%,
+          rgba(5, 9, 18, 0.88) 0%,
+          rgba(5, 9, 18, 0.7) 48%,
           rgba(5, 9, 18, 0.42) 100%
         );
       }
 
       .title-stage {
-        width: min(500px, 100%);
+        width: min(540px, 100%);
+        margin: 0 auto;
         display: flex;
         flex-direction: column;
-        gap: 24px;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        gap: 22px;
       }
 
       .title-emblem {
         width: 100%;
-        max-width: 470px;
+        max-width: 480px;
         height: auto;
         display: block;
+        margin: 0 auto;
       }
 
       .title-summary {
         font-size: 15px;
         line-height: 1.55;
         color: #cbd5e1;
-        max-width: 44ch;
+        max-width: 46ch;
+        margin: 0 auto;
+        text-align: center;
       }
 
       .difficulty-section {
+        width: 100%;
+        max-width: 440px;
+        margin: 0 auto;
         display: flex;
         flex-direction: column;
+        align-items: center;
         gap: 9px;
       }
 
       .diff-group {
+        width: 100%;
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: 8px;
@@ -565,13 +580,16 @@
         font-size: 12px;
         color: var(--text-secondary);
         font-variant-numeric: tabular-nums;
+        text-align: center;
       }
 
       .title-actions {
         display: flex;
         align-items: center;
+        justify-content: center;
         gap: 12px;
         flex-wrap: wrap;
+        width: 100%;
       }
 
       .btn-primary {
@@ -627,11 +645,13 @@
       .records-line {
         display: flex;
         align-items: center;
+        justify-content: center;
         gap: 10px;
         flex-wrap: wrap;
         font-size: 13px;
         color: var(--text-secondary);
         font-variant-numeric: tabular-nums;
+        text-align: center;
       }
 
       .records-line strong {
@@ -643,8 +663,9 @@
       .controls-hint {
         position: fixed;
         bottom: 20px;
-        left: clamp(24px, 7vw, 108px);
+        left: 24px;
         right: 24px;
+        text-align: center;
         font-size: 12px;
         color: var(--text-secondary);
         letter-spacing: 0.02em;
@@ -929,12 +950,13 @@
 
         #title-overlay {
           justify-content: center;
-          padding: 24px 18px 56px;
-          background: linear-gradient(
-            180deg,
-            rgba(5, 9, 18, 0.72) 0%,
-            rgba(5, 9, 18, 0.9) 55%,
-            rgba(5, 9, 18, 0.96) 100%
+          align-items: center;
+          padding: 24px 18px 60px;
+          background: radial-gradient(
+            circle at 50% 48%,
+            rgba(5, 9, 18, 0.92) 0%,
+            rgba(5, 9, 18, 0.84) 60%,
+            rgba(5, 9, 18, 0.72) 100%
           );
         }
 
@@ -1077,7 +1099,7 @@
       <!-- Start / Title Screen Overlay -->
       <section id="title-overlay" class="overlay visible" aria-label="Start screen">
         <div class="title-stage">
-          <!-- Bespoke Inline SVG Title Emblem -->
+          <!-- Bespoke Inline SVG Title Emblem (Centered Composition) -->
           <svg
             class="title-emblem"
             viewBox="0 0 520 132"
@@ -1086,41 +1108,43 @@
             role="img"
             aria-label="CYBER SWARM: SURVIVOR ARENA"
           >
-            <!-- Hex Cyber Crest -->
-            <polygon
-              points="36,16 64,32 64,64 36,80 8,64 8,32"
-              fill="#0b1529"
-              stroke="#22d3ee"
-              stroke-width="2.5"
-            />
-            <polygon
-              points="36,26 54,36 54,60 36,70 18,60 18,36"
-              fill="#0f2540"
-              stroke="#f43f5e"
-              stroke-width="1.6"
-            />
-            <polygon points="36,34 45,50 36,61 27,50" fill="#22d3ee" />
-            <circle cx="36" cy="49" r="3" fill="#ffffff" />
+            <!-- Centered Logo Row: Hex Cyber Crest + CYBER SWARM -->
+            <g transform="translate(22, 0)">
+              <polygon
+                points="36,14 64,30 64,62 36,78 8,62 8,30"
+                fill="#0b1529"
+                stroke="#22d3ee"
+                stroke-width="2.5"
+              />
+              <polygon
+                points="36,24 54,34 54,58 36,68 18,58 18,34"
+                fill="#0f2540"
+                stroke="#f43f5e"
+                stroke-width="1.6"
+              />
+              <polygon points="36,32 45,48 36,59 27,48" fill="#22d3ee" />
+              <circle cx="36" cy="47" r="3" fill="#ffffff" />
 
-            <!-- CYBER SWARM Main Display Wordmark -->
+              <text
+                x="80"
+                y="61"
+                fill="#f8fafc"
+                font-family="Eurostile, Orbitron, Rajdhani, Segoe UI, system-ui, sans-serif"
+                font-size="47"
+                font-weight="900"
+                letter-spacing="2.5"
+              >
+                CYBER SWARM
+              </text>
+            </g>
+            <!-- Centered Accent Structural Hairline -->
+            <path d="M58 84 H462" stroke="#22d3ee" stroke-width="2" />
+            <path d="M188 88 H332" stroke="#f43f5e" stroke-width="2" />
+            <!-- Centered Subtitle -->
             <text
-              x="82"
-              y="62"
-              fill="#f8fafc"
-              font-family="Eurostile, Orbitron, Rajdhani, Segoe UI, system-ui, sans-serif"
-              font-size="48"
-              font-weight="900"
-              letter-spacing="2.5"
-            >
-              CYBER SWARM
-            </text>
-            <!-- Accent Structural Hairline -->
-            <path d="M84 76 H398 L412 88 H508" stroke="#22d3ee" stroke-width="2" />
-            <path d="M84 80 H210" stroke="#f43f5e" stroke-width="2" />
-            <!-- Subtitle -->
-            <text
-              x="84"
-              y="108"
+              x="260"
+              y="114"
+              text-anchor="middle"
               fill="#67e8f9"
               font-family="JetBrains Mono, SFMono-Regular, ui-monospace, monospace"
               font-size="18"
