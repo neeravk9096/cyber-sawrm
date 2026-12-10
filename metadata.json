@@ -1,0 +1,6 @@
+{
+  "name": "CYBER SWARM: SURVIVOR ARENA",
+  "description": "A top-down 360-degree cyberpunk action-survival arena game with auto-firing weapons, XP upgrade drafts, escalating enemy waves, telegraphed mini-bosses, and procedural Web Audio synth music.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
